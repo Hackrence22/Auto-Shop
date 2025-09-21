@@ -3,11 +3,11 @@
 @section('title', 'My Profile')
 
 @php
-use Illuminate\Support\Facades\Storage;
+use App\Services\ImageService;
 @endphp
 
 @php
-    $profilePic = Auth::user()->profile_picture_url;
+    $profilePic = ImageService::getProfilePictureUrl(Auth::user()->profile_picture);
 @endphp
 
 @section('content')
@@ -22,9 +22,9 @@ use Illuminate\Support\Facades\Storage;
                 </div>
                 <div class="card-body">
                     <div class="text-center mb-4">
-                        <div class="profile-picture-container mx-auto" style="cursor:pointer;" onclick="showImageModal('{{ Auth::user()->profile_picture_url }}')">
-                            @if(Auth::user()->profile_picture && Storage::disk('public')->exists(Auth::user()->profile_picture))
-                                <img src="{{ asset('storage/' . Auth::user()->profile_picture) }}" alt="Profile Picture" class="profile-picture">
+                        <div class="profile-picture-container mx-auto" style="cursor:pointer;" onclick="showImageModal('{{ $profilePic }}')">
+                            @if(Auth::user()->profile_picture)
+                                <img src="{{ $profilePic }}" alt="Profile Picture" class="profile-picture">
                             @elseif(Auth::user()->avatar)
                                 <img src="{{ Auth::user()->avatar }}" alt="Profile Picture" class="profile-picture">
                             @else

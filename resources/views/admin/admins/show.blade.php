@@ -21,13 +21,11 @@
             <div class="card border-0 shadow-sm">
                 <div class="card-body text-center">
                     @php
-                        $profilePath = $admin->profile_picture ?: null;
-                        $exists = $profilePath && Storage::disk('public')->exists($profilePath);
-                        $imgSrc = $exists ? Storage::url($profilePath) : asset('images/default-profile.png');
+                        $profilePic = \App\Services\ImageService::getProfilePictureUrl($admin->profile_picture);
                     @endphp
-                    <img src="{{ $imgSrc }}" alt="Profile Picture" class="rounded-circle img-thumbnail"
+                    <img src="{{ $profilePic }}" alt="Profile Picture" class="rounded-circle img-thumbnail"
                          style="width: 150px; height: 150px; object-fit: cover; cursor:pointer;"
-                         onclick="showImageModal('{{ $imgSrc }}')">
+                         onclick="showImageModal('{{ $profilePic }}')">
 
                     <h5 class="mb-1 mt-3">{{ $admin->name }}</h5>
                     <p class="text-muted mb-0">{{ $admin->isOwner() ? 'Owner' : 'Administrator' }}</p>

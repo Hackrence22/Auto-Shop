@@ -86,7 +86,10 @@
                                 <td>{{ $payment->reference_number ?? '-' }}</td>
                                 <td>
                                     @if($payment->payment_proof)
-                                        <a href="{{ asset('storage/' . $payment->payment_proof) }}" target="_blank" class="btn btn-sm btn-outline-primary">
+                                        @php
+                                            $proofUrl = \App\Services\ImageService::getImageUrl($payment->payment_proof);
+                                        @endphp
+                                        <a href="{{ $proofUrl }}" target="_blank" class="btn btn-sm btn-outline-primary">
                                             <i class="fas fa-image"></i> View
                                         </a>
                                     @else

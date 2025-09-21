@@ -24,19 +24,14 @@
                     <div class="card border-0 shadow-sm">
                         <div class="card-body text-center">
                             <div class="mb-3">
-                                @if($admin->profile_picture && Storage::disk('public')->exists($admin->profile_picture))
-                                    <img src="{{ Storage::url($admin->profile_picture) }}" 
-                                         alt="Profile Picture" 
-                                         class="rounded-circle img-thumbnail"
-                                         style="width: 150px; height: 150px; object-fit: cover; cursor:pointer;"
-                                         onclick="showImageModal('{{ Storage::url($admin->profile_picture) }}')">
-                                @else
-                                    <img src="{{ asset('images/default-profile.png') }}" 
-                                         alt="Profile Picture" 
-                                         class="rounded-circle img-thumbnail"
-                                         style="width: 150px; height: 150px; object-fit: cover; cursor:pointer;"
-                                         onclick="showImageModal('{{ asset('images/default-profile.png') }}')">
-                                @endif
+                                @php
+                                    $profilePic = \App\Services\ImageService::getProfilePictureUrl($admin->profile_picture);
+                                @endphp
+                                <img src="{{ $profilePic }}" 
+                                     alt="Profile Picture" 
+                                     class="rounded-circle img-thumbnail"
+                                     style="width: 150px; height: 150px; object-fit: cover; cursor:pointer;"
+                                     onclick="showImageModal('{{ $profilePic }}')">
                             </div>
 
                             <h5 class="mb-1">{{ $admin->name }}</h5>

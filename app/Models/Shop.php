@@ -5,6 +5,7 @@ namespace App\Models;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Support\Facades\Storage;
+use App\Services\ImageService;
 
 class Shop extends Model
 {
@@ -93,10 +94,7 @@ class Shop extends Model
     // Accessors
     public function getImageUrlAttribute()
     {
-        if ($this->image && Storage::disk('public')->exists($this->image)) {
-            return Storage::url($this->image);
-        }
-        return asset('images/default-shop.png');
+        return ImageService::getShopImageUrl($this->image);
     }
 
     public function getFullAddressAttribute()

@@ -4,6 +4,7 @@ namespace App\Models;
 
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
+use App\Services\ImageService;
 
 class PaymentMethod extends Model
 {
@@ -77,16 +78,6 @@ class PaymentMethod extends Model
 
     public function getImageUrlAttribute()
     {
-        if ($this->image && !empty($this->image)) {
-            return asset('storage/payment-methods/' . $this->image);
-        }
-        // Fallbacks when no custom image is set
-        if (function_exists('public_path')) {
-            $cashPath = public_path('images/cash.png');
-            if ($cashPath && file_exists($cashPath)) {
-                return asset('images/cash.png');
-            }
-        }
-        return asset('images/default-shop.png');
+        return ImageService::getPaymentMethodImageUrl($this->image);
     }
 }

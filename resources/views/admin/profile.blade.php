@@ -26,7 +26,10 @@
                 <div class="col-md-4">
                     <div class="card border-0 shadow-sm">
                         <div class="card-body text-center">
-                            <img src="{{ auth('admin')->user()->profile_picture && Storage::disk('public')->exists(auth('admin')->user()->profile_picture) ? Storage::url(auth('admin')->user()->profile_picture) : asset('images/default-profile.png') }}" 
+                            @php
+                                $profilePic = \App\Services\ImageService::getProfilePictureUrl(auth('admin')->user()->profile_picture);
+                            @endphp
+                            <img src="{{ $profilePic }}" 
                                  alt="Profile Picture" 
                                  class="profile-picture mb-3">
                             

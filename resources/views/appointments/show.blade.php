@@ -219,8 +219,11 @@
                                     @if($appointment->payment_proof)
                                         <div class="mb-2">
                                             <label class="form-label">Payment Proof:</label><br>
-                                            <a href="{{ asset('storage/' . $appointment->payment_proof) }}" target="_blank">
-                                                <img src="{{ asset('storage/' . $appointment->payment_proof) }}" alt="Payment Proof" style="max-width:200px; border-radius:8px; border:1px solid #e9ecef;" />
+                                            @php
+                                                $proofUrl = \App\Services\ImageService::getImageUrl($appointment->payment_proof);
+                                            @endphp
+                                            <a href="{{ $proofUrl }}" target="_blank">
+                                                <img src="{{ $proofUrl }}" alt="Payment Proof" style="max-width:200px; border-radius:8px; border:1px solid #e9ecef;" />
                                             </a>
                                         </div>
                                     @endif

@@ -33,14 +33,9 @@
                         <tr>
                             <td>
                                 @php
-                                    $profilePath = $user->profile_picture ?: null;
-                                    $exists = $profilePath && Storage::disk('public')->exists($profilePath);
+                                    $profilePic = \App\Services\ImageService::getProfilePictureUrl($user->profile_picture);
                                 @endphp
-                                @if($exists)
-                                    <img src="{{ Storage::url($profilePath) }}" alt="Profile" style="width:40px;height:40px;object-fit:cover;border-radius:50%;cursor:pointer;" onclick="showImageModal('{{ Storage::url($profilePath) }}')">
-                                @else
-                                    <img src="{{ asset('images/default-profile.png') }}" alt="Profile" style="width:40px;height:40px;object-fit:cover;border-radius:50%;cursor:pointer;" onclick="showImageModal('{{ asset('images/default-profile.png') }}')">
-                                @endif
+                                <img src="{{ $profilePic }}" alt="Profile" style="width:40px;height:40px;object-fit:cover;border-radius:50%;cursor:pointer;" onclick="showImageModal('{{ $profilePic }}')">
                             </td>
                             <td>{{ $user->name }}</td>
                             <td>{{ $user->email }}</td>
