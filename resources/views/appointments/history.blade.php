@@ -70,12 +70,11 @@
                             </td>
                             <td>{{ $payment->reference_number ?? '-' }}</td>
                             <td>
-                                @if($payment->payment_proof)
-                                    @php
-                                        $proofUrl = asset('uploads/' . $payment->payment_proof);
-                                    @endphp
-                                    <a href="{{ $proofUrl }}" target="_blank">
-                                        <img src="{{ $proofUrl }}" alt="Proof" style="width:48px; height:48px; object-fit:cover; border-radius:6px; border:1.5px solid #e9ecef;">
+                                @php
+                                    $proofUrl = \App\Services\ImageService::getPaymentProofImageUrl($payment->payment_proof);
+                                @endphp
+                                <a href="{{ $proofUrl }}" target="_blank">
+                                    <img src="{{ $proofUrl }}" alt="Proof" style="width:48px; height:48px; object-fit:cover; border-radius:6px; border:1.5px solid #e9ecef;">
                                     </a>
                                 @else
                                     <span class="text-muted">-</span>
@@ -134,12 +133,11 @@
                                 <div class="col-12 d-flex align-items-center justify-content-between">
                                     <div class="text-muted small">Proof</div>
                                     <div>
-                                        @if($payment->payment_proof)
-                                            @php
-                                                $proofUrl = asset('uploads/' . $payment->payment_proof);
-                                            @endphp
-                                            <a href="{{ $proofUrl }}" target="_blank" class="proof-link">
-                                                <img src="{{ $proofUrl }}" alt="Proof" class="proof-thumb">
+                                        @php
+                                            $proofUrl = \App\Services\ImageService::getPaymentProofImageUrl($payment->payment_proof);
+                                        @endphp
+                                        <a href="{{ $proofUrl }}" target="_blank" class="proof-link">
+                                            <img src="{{ $proofUrl }}" alt="Proof" class="proof-thumb">
                                             </a>
                                         @else
                                             <span class="text-muted">-</span>

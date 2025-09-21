@@ -48,7 +48,25 @@ class ImageService
     public static function getPaymentMethodImageUrl(?string $path): string
     {
         $url = self::getImageUrl($path);
-        return $url ?: asset('images/default-payment.png');
+        return $url ?: asset('images/cash.png');
+    }
+
+    /**
+     * Get the URL for a payment proof image
+     */
+    public static function getPaymentProofImageUrl(?string $path): string
+    {
+        if (!$path) {
+            return asset('images/cash.png');
+        }
+        
+        // If it's already a full URL, return as is
+        if (filter_var($path, FILTER_VALIDATE_URL)) {
+            return $path;
+        }
+        
+        // Use uploads directory for payment proofs
+        return asset('uploads/' . $path);
     }
 
     /**

@@ -78,6 +78,14 @@ class PaymentMethod extends Model
 
     public function getImageUrlAttribute()
     {
-        return $this->image ? Storage::disk('public')->url($this->image) : asset('images/default-payment.png');
+        if ($this->image) {
+            // Check if the image path already includes the directory prefix
+            if (strpos($this->image, 'payment-methods/') === 0) {
+                return asset('uploads/' . $this->image);
+            } else {
+                return asset('uploads/payment-methods/' . $this->image);
+            }
+        }
+        return asset('images/cash.png');
     }
 }

@@ -58,7 +58,13 @@ class User extends Authenticatable implements MustVerifyEmail
     public function getProfilePictureUrlAttribute()
     {
         if ($this->profile_picture) {
-            return Storage::disk('public')->url($this->profile_picture);
+            // Check if the image path already includes a directory prefix
+            if (strpos($this->profile_picture, 'profile-pictures/') === 0 || 
+                strpos($this->profile_picture, 'user-profiles/') === 0) {
+                return asset('uploads/' . $this->profile_picture);
+            } else {
+                return asset('uploads/profile-pictures/' . $this->profile_picture);
+            }
         }
         if ($this->avatar) {
             return $this->avatar;

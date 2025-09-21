@@ -39,4 +39,18 @@ class Admin extends Authenticatable
     {
         return $this->hasOne(Shop::class);
     }
+
+    public function getProfilePictureUrlAttribute()
+    {
+        if ($this->profile_picture) {
+            // Check if the image path already includes a directory prefix
+            if (strpos($this->profile_picture, 'admin-profiles/') === 0 || 
+                strpos($this->profile_picture, 'profile-pictures/') === 0) {
+                return asset('uploads/' . $this->profile_picture);
+            } else {
+                return asset('uploads/admin-profiles/' . $this->profile_picture);
+            }
+        }
+        return asset('images/default-profile.png');
+    }
 } 

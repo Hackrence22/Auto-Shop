@@ -66,8 +66,13 @@ class Technician extends Model
     // Accessors
     public function getProfilePictureUrlAttribute()
     {
-        if ($this->profile_picture && Storage::disk('public')->exists($this->profile_picture)) {
-            return Storage::disk('public')->url($this->profile_picture);
+        if ($this->profile_picture) {
+            // Check if the image path already includes a directory prefix
+            if (strpos($this->profile_picture, 'technicians/') === 0) {
+                return asset('uploads/' . $this->profile_picture);
+            } else {
+                return asset('uploads/technicians/' . $this->profile_picture);
+            }
         }
         return asset('images/default-technician.png');
     }

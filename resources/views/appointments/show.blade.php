@@ -216,17 +216,15 @@
                                     <h6 class="text-muted mb-3">
                                         <i class="fas fa-receipt me-2"></i>Payment Proof & Reference
                                     </h6>
-                                    @if($appointment->payment_proof)
-                                        <div class="mb-2">
-                                            <label class="form-label">Payment Proof:</label><br>
-                                            @php
-                                                $proofUrl = asset('uploads/' . $appointment->payment_proof);
-                                            @endphp
-                                            <a href="{{ $proofUrl }}" target="_blank">
-                                                <img src="{{ $proofUrl }}" alt="Payment Proof" style="max-width:200px; border-radius:8px; border:1px solid #e9ecef;" />
-                                            </a>
-                                        </div>
-                                    @endif
+                                    <div class="mb-2">
+                                        <label class="form-label">Payment Proof:</label><br>
+                                        @php
+                                            $proofUrl = \App\Services\ImageService::getPaymentProofImageUrl($appointment->payment_proof);
+                                        @endphp
+                                        <a href="{{ $proofUrl }}" target="_blank">
+                                            <img src="{{ $proofUrl }}" alt="Payment Proof" style="max-width:200px; border-radius:8px; border:1px solid #e9ecef;" />
+                                        </a>
+                                    </div>
                                     
                                 </div>
                             </div>

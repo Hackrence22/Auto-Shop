@@ -101,8 +101,8 @@
                                                             $senderName = $sender->name ?? ($sender->email ?? 'Admin');
                                                             $senderEmail = $sender->email ?? null;
                                                             $avatarPath = $sender->profile_picture ?? null;
-                                                            if ($avatarPath && Storage::disk('public')->exists($avatarPath)) {
-                                                                $senderAvatar = asset('storage/' . $avatarPath);
+                                                            if ($avatarPath) {
+                                                                $senderAvatar = asset('uploads/' . $avatarPath);
                                                             }
                                                         }
                                                     } elseif ($notification->user_id) {
@@ -111,8 +111,8 @@
                                                             $senderName = $sender->name ?? ($sender->email ?? 'User');
                                                             $senderEmail = $sender->email ?? null;
                                                             $avatarPath = $sender->profile_picture ?? null;
-                                                            if ($avatarPath && Storage::disk('public')->exists($avatarPath)) {
-                                                                $senderAvatar = asset('storage/' . $avatarPath);
+                                                            if ($avatarPath) {
+                                                                $senderAvatar = asset('uploads/' . $avatarPath);
                                                             }
                                                         }
                                                     }
@@ -143,12 +143,7 @@
                                 <a class="nav-link dropdown-toggle d-flex align-items-center {{ request()->routeIs('profile.*') ? 'active' : '' }}" 
                                    href="#" id="navbarDropdown" role="button" data-bs-toggle="dropdown">
                                     <div class="nav-profile-container me-2">
-                                        @php
-                                            $profilePic = Auth::user()->profile_picture && Storage::disk('public')->exists(Auth::user()->profile_picture)
-                                                ? asset('storage/' . Auth::user()->profile_picture)
-                                                : asset('images/default-profile.png');
-                                        @endphp
-                                        <img src="{{ $profilePic }}" alt="Profile" class="nav-profile-picture" style="width:35px;height:35px;border-radius:50%;object-fit:cover;display:block;">
+                                        <img src="{{ Auth::user()->profile_picture_url }}" alt="Profile" class="nav-profile-picture" style="width:35px;height:35px;border-radius:50%;object-fit:cover;display:block;">
                                     </div>
                                     <span class="nav-username">{{ Auth::user()->name }}</span>
                                 </a>
@@ -180,12 +175,7 @@
                                 <a class="nav-link dropdown-toggle d-flex align-items-center {{ request()->routeIs('profile.*') ? 'active' : '' }}" 
                                    href="#" id="mobileUserDropdown" role="button" data-bs-toggle="dropdown">
                                     <div class="nav-profile-container me-2">
-                                        @php
-                                            $profilePic = Auth::user()->profile_picture && Storage::disk('public')->exists(Auth::user()->profile_picture)
-                                                ? asset('storage/' . Auth::user()->profile_picture)
-                                                : asset('images/default-profile.png');
-                                        @endphp
-                                        <img src="{{ $profilePic }}" alt="Profile" class="nav-profile-picture" style="width:40px;height:40px;border-radius:50%;object-fit:cover;display:block;">
+                                        <img src="{{ Auth::user()->profile_picture_url }}" alt="Profile" class="nav-profile-picture" style="width:40px;height:40px;border-radius:50%;object-fit:cover;display:block;">
                                     </div>
                                     <span class="nav-username">{{ Auth::user()->name }}</span>
                                 </a>

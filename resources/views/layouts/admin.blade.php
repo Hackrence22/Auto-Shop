@@ -326,11 +326,7 @@
             <div class="admin-profile">
                 @php $admin = auth('admin')->user(); @endphp
                 <div class="profile-avatar">
-                    @if($admin && $admin->profile_picture && Storage::disk('public')->exists($admin->profile_picture))
-                        <img src="{{ Storage::url($admin->profile_picture) }}" alt="Profile" class="avatar-image">
-                    @else
-                        <img src="{{ asset('images/default-profile.png') }}" alt="Profile" class="avatar-image">
-                    @endif
+                    <img src="{{ $admin->profile_picture_url }}" alt="Profile" class="avatar-image">
                 </div>
                 <div class="profile-info">
                     <h6 class="profile-name">{{ $admin->name }}</h6>
@@ -401,41 +397,25 @@
                                                     if ($userSender) {
                                                         $senderName = $userSender->name ?? ($userSender->email ?? 'User');
                                                         $senderEmail = $userSender->email ?? null;
-                                                        $avatarPath = $userSender->profile_picture ?? null;
-                                                        if ($avatarPath && Storage::disk('public')->exists($avatarPath)) {
-                                                            $senderAvatar = asset('storage/' . $avatarPath);
-                                                        }
+                                                        $senderAvatar = $userSender->profile_picture_url;
                                                     }
                                                 } elseif ($notification->type === 'feedback' && str_contains($notification->title, 'Feedback Reply')) {
                                                     // Outgoing: Admin sent feedback reply to user
                                                     $senderName = 'You';
                                                     $senderEmail = $admin->email ?? null;
-                                                    $avatarPath = $admin->profile_picture ?? null;
-                                                    if ($avatarPath && Storage::disk('public')->exists($avatarPath)) {
-                                                        $senderAvatar = asset('storage/' . $avatarPath);
-                                                    } else {
-                                                        $senderAvatar = asset('images/default-profile.png');
-                                                    }
+                                                    $senderAvatar = $admin->profile_picture_url;
                                                 } elseif (in_array($notification->type, ['status', 'booking', 'payment'])) {
                                                     // Outgoing: Admin sent status update to user
                                                     $senderName = 'You';
                                                     $senderEmail = $admin->email ?? null;
-                                                    $avatarPath = $admin->profile_picture ?? null;
-                                                    if ($avatarPath && Storage::disk('public')->exists($avatarPath)) {
-                                                        $senderAvatar = asset('storage/' . $avatarPath);
-                                                    } else {
-                                                        $senderAvatar = asset('images/default-profile.png');
-                                                    }
+                                                    $senderAvatar = $admin->profile_picture_url;
                                                 } else {
                                                     // Default: User sent something to admin
                                                     $userSender = \App\Models\User::find($notification->user_id);
                                                     if ($userSender) {
                                                         $senderName = $userSender->name ?? ($userSender->email ?? 'User');
                                                         $senderEmail = $userSender->email ?? null;
-                                                        $avatarPath = $userSender->profile_picture ?? null;
-                                                        if ($avatarPath && Storage::disk('public')->exists($avatarPath)) {
-                                                            $senderAvatar = asset('storage/' . $avatarPath);
-                                                        }
+                                                        $senderAvatar = $userSender->profile_picture_url;
                                                     }
                                                 }
                                             } else {
@@ -480,11 +460,7 @@
                         <div class="admin-dropdown">
                             <button class="btn btn-link admin-profile-btn" data-bs-toggle="dropdown">
                                 <div class="profile-avatar-small">
-                            @if($admin && $admin->profile_picture && Storage::disk('public')->exists($admin->profile_picture))
-                                        <img src="{{ Storage::url($admin->profile_picture) }}" alt="Profile" class="avatar-image-small">
-                            @else
-                                        <img src="{{ asset('images/default-profile.png') }}" alt="Profile" class="avatar-image-small">
-                            @endif
+                                    <img src="{{ $admin->profile_picture_url }}" alt="Profile" class="avatar-image-small">
                                 </div>
                                 <span class="admin-name">{{ $admin->name }}</span>
                                 <i class="fas fa-chevron-down"></i>
