@@ -6,7 +6,7 @@
 @endphp
 
 @php
-    $profilePic = Auth::user()->profile_picture ? asset('storage/' . Auth::user()->profile_picture) : asset('images/default-profile.png');
+    $profilePic = Auth::user()->profile_picture_url;
 @endphp
 
 @section('content')

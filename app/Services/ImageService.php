@@ -20,7 +20,7 @@ class ImageService
             return $path;
         }
 
-        // Use Laravel's storage URL generation
+        // Use Laravel's storage URL generation (now points to public/uploads)
         return Storage::disk('public')->url($path);
     }
 

@@ -78,6 +78,6 @@ class PaymentMethod extends Model
 
     public function getImageUrlAttribute()
     {
-        return $this->image ? Storage::url($this->image) : asset('images/default-payment.png');
+        return $this->image ? Storage::disk('public')->url($this->image) : asset('images/default-payment.png');
     }
 }

@@ -132,19 +132,19 @@ class SocialAuthController extends Controller
                 $profilePicturePath = $this->downloadAndStoreAvatar($googleUser->getAvatar(), $user->id);
                 if ($profilePicturePath) {
                     $user->update(['profile_picture' => $profilePicturePath]);
-                }
-                
-                // Log the user in
-                Auth::login($user);
+            }
+            
+            // Log the user in
+            Auth::login($user);
                 
                 // Clear the session action
                 session()->forget('google_auth_action');
-                
-                // Check if user needs to complete profile
-                if ($this->needsProfileCompletion($user)) {
-                    return redirect()->route('profile.edit')->with('info', 'Please complete your profile information to continue.');
-                }
-                
+            
+            // Check if user needs to complete profile
+            if ($this->needsProfileCompletion($user)) {
+                return redirect()->route('profile.edit')->with('info', 'Please complete your profile information to continue.');
+            }
+            
                 return redirect()->intended('/')->with('success', 'Successfully registered and logged in with Google!');
             }
             

@@ -33,7 +33,7 @@
                         <tr>
                             <td>
                                 @php
-                                    $profilePic = $user->profile_picture ? asset('storage/' . $user->profile_picture) : asset('images/default-profile.png');
+                                    $profilePic = $user->profile_picture_url;
                                 @endphp
                                 <img src="{{ $profilePic }}" alt="Profile" style="width:40px;height:40px;object-fit:cover;border-radius:50%;cursor:pointer;" onclick="showImageModal('{{ $profilePic }}')">
                             </td>

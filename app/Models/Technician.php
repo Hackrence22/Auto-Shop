@@ -67,7 +67,7 @@ class Technician extends Model
     public function getProfilePictureUrlAttribute()
     {
         if ($this->profile_picture && Storage::disk('public')->exists($this->profile_picture)) {
-            return Storage::url($this->profile_picture);
+            return Storage::disk('public')->url($this->profile_picture);
         }
         return asset('images/default-technician.png');
     }
