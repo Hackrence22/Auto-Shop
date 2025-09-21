@@ -9,7 +9,7 @@ use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Hash;
 use Laravel\Socialite\Facades\Socialite;
 use Illuminate\Support\Str;
-use App\Services\ImageService;
+use Illuminate\Support\Facades\Storage;
 
 class SocialAuthController extends Controller
 {
@@ -205,25 +205,9 @@ class SocialAuthController extends Controller
             // Generate unique filename
             $filename = 'profile_' . $userId . '_' . time() . '.jpg';
             
-            // Create a temporary file to use with ImageService
-            $tempFile = tmpfile();
-            fwrite($tempFile, $imageData);
-            $tempPath = stream_get_meta_data($tempFile)['uri'];
-            
-            // Create a temporary UploadedFile-like object
-            $uploadedFile = new \Illuminate\Http\UploadedFile(
-                $tempPath,
-                $filename,
-                'image/jpeg',
-                null,
-                true // test mode
-            );
-            
-            // Use ImageService to store the file
-            $path = ImageService::storeUploadedFile($uploadedFile, 'profile-pictures');
-            
-            // Clean up temp file
-            fclose($tempFile);
+            // Store directly to storage
+            $path = 'profile-pictures/' . $filename;
+            Storage::disk('public')->put($path, $imageData);
             
             \Log::info('Avatar downloaded successfully', ['url' => $avatarUrl, 'path' => $path]);
             return $path;

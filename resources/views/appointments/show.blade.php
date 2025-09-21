@@ -220,7 +220,7 @@
                                         <div class="mb-2">
                                             <label class="form-label">Payment Proof:</label><br>
                                             @php
-                                                $proofUrl = \App\Services\ImageService::getImageUrl($appointment->payment_proof);
+                                                $proofUrl = asset('storage/' . $appointment->payment_proof);
                                             @endphp
                                             <a href="{{ $proofUrl }}" target="_blank">
                                                 <img src="{{ $proofUrl }}" alt="Payment Proof" style="max-width:200px; border-radius:8px; border:1px solid #e9ecef;" />

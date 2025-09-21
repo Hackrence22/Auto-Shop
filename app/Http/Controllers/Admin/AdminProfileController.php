@@ -7,7 +7,6 @@ use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Facades\Validator;
 use Illuminate\Support\Facades\Storage;
-use App\Services\ImageService;
 use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Validation\Rule;
@@ -68,11 +67,11 @@ class AdminProfileController extends Controller
         try {
             // Delete old profile picture if exists
             if ($admin->profile_picture) {
-                ImageService::deleteImage($admin->profile_picture);
+                Storage::disk('public')->delete($admin->profile_picture);
             }
 
             // Store new profile picture
-            $path = ImageService::storeUploadedFile($request->file('profile_picture'), 'profile-pictures');
+            $path = $request->file('profile_picture')->store('profile-pictures', 'public');
             $admin->update(['profile_picture' => $path]);
 
             Log::info('Profile picture updated successfully', [

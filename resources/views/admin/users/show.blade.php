@@ -21,7 +21,7 @@
             <div class="card border-0 shadow-sm">
                 <div class="card-body text-center"> 
                     @php
-                        $profilePic = \App\Services\ImageService::getProfilePictureUrl($user->profile_picture);
+                        $profilePic = $user->profile_picture ? asset('storage/' . $user->profile_picture) : asset('images/default-profile.png');
                     @endphp
                     <img src="{{ $profilePic }}" alt="Profile" class="rounded-circle img-thumbnail"
                          style="width:150px;height:150px;object-fit:cover;cursor:pointer;"

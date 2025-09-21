@@ -3,7 +3,6 @@
 namespace App\Services;
 
 use Illuminate\Support\Facades\Storage;
-use Illuminate\Support\Facades\File;
 
 class ImageService
 {
@@ -21,19 +20,8 @@ class ImageService
             return $path;
         }
 
-        // Check if file exists in public/uploads
-        $publicPath = public_path('uploads/' . $path);
-        if (File::exists($publicPath)) {
-            return url('uploads/' . $path);
-        }
-
-        // Check if file exists in storage/app/public (fallback)
-        $storagePath = storage_path('app/public/' . $path);
-        if (File::exists($storagePath)) {
-            return url('storage/' . $path);
-        }
-
-        return null;
+        // Use Laravel's storage URL generation
+        return Storage::disk('public')->url($path);
     }
 
     /**
@@ -68,17 +56,8 @@ class ImageService
      */
     public static function storeUploadedFile($file, string $directory): string
     {
-        // Ensure directory exists
-        $fullPath = public_path('uploads/' . $directory);
-        if (!File::exists($fullPath)) {
-            File::makeDirectory($fullPath, 0755, true);
-        }
-
-        // Store the file
-        $path = $file->store($directory, 'public');
-        
-        // Return the relative path
-        return $path;
+        // Store the file using Laravel's storage
+        return $file->store($directory, 'public');
     }
 
     /**
@@ -90,63 +69,7 @@ class ImageService
             return true;
         }
 
-        $deleted = false;
-
-        // Try to delete from public/uploads
-        $publicPath = public_path('uploads/' . $path);
-        if (File::exists($publicPath)) {
-            $deleted = File::delete($publicPath) || $deleted;
-        }
-
-        // Try to delete from storage/app/public (fallback)
-        $storagePath = storage_path('app/public/' . $path);
-        if (File::exists($storagePath)) {
-            $deleted = File::delete($storagePath) || $deleted;
-        }
-
-        return $deleted;
-    }
-
-    /**
-     * Move images from storage to public directory (for migration)
-     */
-    public static function migrateImagesToPublic(): array
-    {
-        $migrated = [];
-        $errors = [];
-
-        $directories = ['profile-pictures', 'shop-images', 'payment-methods'];
-
-        foreach ($directories as $dir) {
-            $sourceDir = storage_path('app/public/' . $dir);
-            $targetDir = public_path('uploads/' . $dir);
-
-            if (File::exists($sourceDir)) {
-                // Create target directory if it doesn't exist
-                if (!File::exists($targetDir)) {
-                    File::makeDirectory($targetDir, 0755, true);
-                }
-
-                // Move files
-                $files = File::files($sourceDir);
-                foreach ($files as $file) {
-                    $filename = $file->getFilename();
-                    $sourcePath = $file->getPathname();
-                    $targetPath = $targetDir . '/' . $filename;
-
-                    try {
-                        File::move($sourcePath, $targetPath);
-                        $migrated[] = $dir . '/' . $filename;
-                    } catch (\Exception $e) {
-                        $errors[] = "Failed to move {$filename}: " . $e->getMessage();
-                    }
-                }
-            }
-        }
-
-        return [
-            'migrated' => $migrated,
-            'errors' => $errors
-        ];
+        // Delete from storage
+        return Storage::disk('public')->delete($path);
     }
 }

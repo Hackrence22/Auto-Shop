@@ -3,11 +3,10 @@
 @section('title', 'My Profile')
 
 @php
-use App\Services\ImageService;
 @endphp
 
 @php
-    $profilePic = ImageService::getProfilePictureUrl(Auth::user()->profile_picture);
+    $profilePic = Auth::user()->profile_picture ? asset('storage/' . Auth::user()->profile_picture) : asset('images/default-profile.png');
 @endphp
 
 @section('content')

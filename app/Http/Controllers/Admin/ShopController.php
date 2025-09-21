@@ -6,7 +6,6 @@ use App\Http\Controllers\Controller;
 use App\Models\Shop;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Storage;
-use App\Services\ImageService;
 use Illuminate\Support\Facades\Log;
 
 class ShopController extends Controller
@@ -84,7 +83,7 @@ class ShopController extends Controller
         try {
             // Handle image upload
             if ($request->hasFile('image')) {
-                $validated['image'] = ImageService::storeUploadedFile($request->file('image'), 'shop-images');
+                $validated['image'] = $request->file('image')->store('shop-images', 'public');
             }
 
             // Extract src URL from iframe code if provided
@@ -189,9 +188,9 @@ class ShopController extends Controller
             if ($request->hasFile('image')) {
                 // Delete old image if exists
                 if ($shop->image) {
-                    ImageService::deleteImage($shop->image);
+                    Storage::disk('public')->delete($shop->image);
                 }
-                $validated['image'] = ImageService::storeUploadedFile($request->file('image'), 'shop-images');
+                $validated['image'] = $request->file('image')->store('shop-images', 'public');
             }
 
             // Extract src URL from iframe code if provided

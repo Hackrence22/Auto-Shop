@@ -6,7 +6,6 @@ use App\Http\Controllers\Controller;
 use App\Models\PaymentMethod;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Storage;
-use App\Services\ImageService;
 
 class AdminPaymentMethodController extends Controller
 {
@@ -75,7 +74,7 @@ class AdminPaymentMethodController extends Controller
 
         // Handle image upload
         if ($request->hasFile('image')) {
-            $imagePath = ImageService::storeUploadedFile($request->file('image'), 'payment-methods');
+            $imagePath = $request->file('image')->store('payment-methods', 'public');
             // Store only relative path or filename consistently with getImageUrlAttribute
             $validated['image'] = basename($imagePath);
         }
@@ -143,9 +142,9 @@ class AdminPaymentMethodController extends Controller
         if ($request->hasFile('image')) {
             // Delete old image if exists
             if ($paymentMethod->image) {
-                ImageService::deleteImage($paymentMethod->image);
+                Storage::disk('public')->delete($paymentMethod->image);
             }
-            $imagePath = ImageService::storeUploadedFile($request->file('image'), 'payment-methods');
+            $imagePath = $request->file('image')->store('payment-methods', 'public');
             $validated['image'] = basename($imagePath);
         }
 

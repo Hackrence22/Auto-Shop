@@ -87,7 +87,7 @@
                                 <td>
                                     @if($payment->payment_proof)
                                         @php
-                                            $proofUrl = \App\Services\ImageService::getImageUrl($payment->payment_proof);
+                                            $proofUrl = asset('storage/' . $payment->payment_proof);
                                         @endphp
                                         <a href="{{ $proofUrl }}" target="_blank" class="btn btn-sm btn-outline-primary">
                                             <i class="fas fa-image"></i> View

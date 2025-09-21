@@ -25,7 +25,7 @@
                         <div class="card-body text-center">
                             <div class="mb-3">
                                 @php
-                                    $profilePic = \App\Services\ImageService::getProfilePictureUrl($admin->profile_picture);
+                                    $profilePic = $admin->profile_picture ? asset('storage/' . $admin->profile_picture) : asset('images/default-profile.png');
                                 @endphp
                                 <img src="{{ $profilePic }}" 
                                      alt="Profile Picture" 

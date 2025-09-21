@@ -12,7 +12,7 @@ use App\Models\Notification;
 use App\Models\Admin;
 use App\Services\AppointmentSchedulingService;
 use App\Services\NotificationService;
-use App\Services\ImageService;
+use Illuminate\Support\Facades\Storage;
 use App\Services\EmailService;
 
 class AppointmentController extends Controller
@@ -237,7 +237,7 @@ class AppointmentController extends Controller
 
         // Handle payment proof upload
         if ($request->hasFile('payment_proof')) {
-            $path = ImageService::storeUploadedFile($request->file('payment_proof'), 'payment-proofs');
+            $path = $request->file('payment_proof')->store('payment-proofs', 'public');
             $appointment->payment_proof = $path;
         }
 

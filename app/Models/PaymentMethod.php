@@ -4,7 +4,7 @@ namespace App\Models;
 
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
-use App\Services\ImageService;
+use Illuminate\Support\Facades\Storage;
 
 class PaymentMethod extends Model
 {
@@ -78,6 +78,6 @@ class PaymentMethod extends Model
 
     public function getImageUrlAttribute()
     {
-        return ImageService::getPaymentMethodImageUrl($this->image);
+        return $this->image ? Storage::url($this->image) : asset('images/default-payment.png');
     }
 }

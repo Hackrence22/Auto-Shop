@@ -72,7 +72,7 @@
                             <td>
                                 @if($payment->payment_proof)
                                     @php
-                                        $proofUrl = \App\Services\ImageService::getImageUrl($payment->payment_proof);
+                                        $proofUrl = asset('storage/' . $payment->payment_proof);
                                     @endphp
                                     <a href="{{ $proofUrl }}" target="_blank">
                                         <img src="{{ $proofUrl }}" alt="Proof" style="width:48px; height:48px; object-fit:cover; border-radius:6px; border:1.5px solid #e9ecef;">
@@ -136,7 +136,7 @@
                                     <div>
                                         @if($payment->payment_proof)
                                             @php
-                                                $proofUrl = \App\Services\ImageService::getImageUrl($payment->payment_proof);
+                                                $proofUrl = asset('storage/' . $payment->payment_proof);
                                             @endphp
                                             <a href="{{ $proofUrl }}" target="_blank" class="proof-link">
                                                 <img src="{{ $proofUrl }}" alt="Proof" class="proof-thumb">
